@@ -1,0 +1,46 @@
+<view class="screen profile-page">
+  <view class="shell">
+    <view class="eyebrow">THE NAME IN OUR GARDEN</view>
+    <view class="profile-title display">TA 会怎么称呼你</view>
+    <view class="profile-copy">这个名字和头像只会出现在你们共同的花园里。换一个让 TA 一眼认出的样子吧。</view>
+  </view>
+
+  <view class="shell">
+    <view class="profile-preview card">
+      <view class="profile-preview__halo"></view>
+      <image class="avatar profile-preview__avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view class="profile-preview__name display">{{nickname || '还没有名字'}}</view>
+      <view class="profile-preview__note">花园里的你</view>
+    </view>
+
+    <view class="profile-form card">
+      <view class="field-label">称呼</view>
+      <input
+        class="profile-input"
+        type="nickname"
+        maxlength="8"
+        value="{{nickname}}"
+        placeholder="例如：阿岚"
+        bindinput="onNicknameInput"
+      />
+      <view class="field-hint">{{nickname.length}} / 8 · 建议使用 TA 熟悉的称呼</view>
+
+      <view class="field-label field-label--avatar">小花头像</view>
+      <view class="profile-avatars">
+        <view
+          wx:for="{{avatars}}"
+          wx:key="id"
+          class="profile-avatar {{avatarId === item.id ? 'profile-avatar--active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="chooseAvatar"
+        >
+          <image src="{{item.src}}" mode="aspectFill"></image>
+          <view wx:if="{{avatarId === item.id}}" class="profile-avatar__check">✓</view>
+        </view>
+      </view>
+
+      <view wx:if="{{error}}" class="profile-error">{{error}}</view>
+      <button class="btn profile-save" loading="{{saving}}" bindtap="save">就这样称呼我</button>
+    </view>
+  </view>
+</view>

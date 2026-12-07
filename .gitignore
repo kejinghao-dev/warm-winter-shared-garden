@@ -1,0 +1,8 @@
+node_modules/
+outputs/
+work/
+.DS_Store
+*.log
+miniprogram/.cache/
+web/data/*.db
+web/data/*.db-*

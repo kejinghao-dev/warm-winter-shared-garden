@@ -1,0 +1,102 @@
+<view class="screen handbook">
+  <view class="shell handbook-head">
+    <view class="row between">
+      <view>
+        <view class="eyebrow">THE LITTLE BOTANICA</view>
+        <view class="handbook-title display">花房图鉴</view>
+      </view>
+      <view class="handbook-count">
+        <text class="handbook-count__num">{{collectedCount}}</text>
+        <text class="handbook-count__slash"> / {{total}}</text>
+      </view>
+    </view>
+    <view class="handbook-copy">每一张花园卡，都藏着一种不同的植物。你们已经遇见了几种？</view>
+    <view class="collection-bar">
+      <view class="collection-bar__fill" style="{{progressStyle}}"></view>
+    </view>
+    <view wx:if="{{error}}" class="handbook-error">{{error}}</view>
+  </view>
+
+  <view class="shell handbook-filters">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="filter-chip {{filter === item.key ? 'filter-chip--active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="filterTap"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-card">
+    <view class="loading-dot"></view>
+    <text>正在整理花房里的标本…</text>
+  </view>
+
+  <view wx:else class="shell handbook-grid">
+    <view
+      wx:for="{{filteredPlants}}"
+      wx:key="id"
+      class="plant-tile card {{item.collected ? '' : 'plant-tile--locked'}}"
+      style="animation-delay: {{index * 35}}ms"
+      data-id="{{item.id}}"
+      bindtap="openPlant"
+    >
+      <view class="plant-tile__scene">
+        <plant-scene
+          custom-image="{{item.displayImage}}"
+          stage="4"
+          mode="card"
+        ></plant-scene>
+        <view wx:if="{{!item.collected}}" class="plant-tile__lock">?</view>
+      </view>
+      <view class="plant-tile__body">
+        <view class="row between">
+          <view class="plant-tile__name">{{item.displayName}}</view>
+          <view class="pill pill--{{item.rarity}}">{{item.rarityName}}</view>
+        </view>
+        <view class="plant-tile__tagline">{{item.displayTagline}}</view>
+        <view class="plant-tile__meta row between">
+          <text>{{item.displayMeta}}</text>
+          <text class="plant-tile__arrow">↗</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="shell handbook-bottom">
+    <button class="btn btn--ghost btn--small" bindtap="goHome">回到我的花园</button>
+  </view>
+
+  <view wx:if="{{showDetail}}" class="detail-mask" catchtap="closeDetail">
+    <view class="detail-sheet" catchtap="noop">
+      <view class="detail-scene">
+        <plant-scene
+          custom-image="{{detail.displayImage}}"
+          stage="4"
+          mode="adopt"
+          effects="{{detail.collected}}"
+        ></plant-scene>
+        <view class="detail-scene__label">{{detail.collected ? '已经相遇' : '还没相遇'}}</view>
+        <button class="detail-close" bindtap="closeDetail">×</button>
+      </view>
+      <view class="detail-body">
+        <view class="row between">
+          <view class="detail-name display">{{detail.displayName}}</view>
+          <view class="pill pill--{{detail.rarity}}">{{detail.rarityName}}</view>
+        </view>
+        <view class="detail-latin">{{detail.displayMeta}}</view>
+        <view class="detail-lang serif">“{{detail.displayFlowerLanguage}}”</view>
+        <view class="detail-copy">{{detail.displayDescription}}</view>
+        <view wx:if="{{detail.collected}}" class="detail-tip">
+          <view class="detail-tip__label">照料提示</view>
+          <view>{{detail.tip}}</view>
+        </view>
+        <view wx:if="{{!detail.collected}}" class="detail-locked">
+          它还在某张没有翻开的双人花园卡里。去遇见它吧。
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,166 @@
+<view class="screen home">
+  <view class="shell home__head">
+    <view class="row between">
+      <view class="home__brand">
+        <view class="eyebrow">TWO OF US, ONE GARDEN</view>
+        <view class="home__title display">一码同心</view>
+      </view>
+      <view class="home__profile-pill" bindtap="openProfile" hover-class="home__profile-pill--active">
+        <image class="avatar avatar--sm" src="{{profileAvatar}}" mode="aspectFill"></image>
+        <text class="home__profile-name">{{profile.nickname}}</text>
+        <view class="home__profile-leaf"></view>
+      </view>
+    </view>
+    <view class="home__sub row between">
+      <text class="muted">{{greeting}}</text>
+      <text class="home__date">{{todayLabel}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{cloudError}}" class="shell">
+    <view class="cloud-note">
+      <view class="cloud-note__dot"></view>
+      <text>{{cloudError}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="shell">
+    <view class="loading-card">
+      <view class="loading-dot"></view>
+      <text>正在打开花园的小木门…</text>
+    </view>
+  </view>
+
+  <block wx:elif="{{gardens.length}}">
+    <view class="shell home__section-head row between">
+      <view>
+        <view class="eyebrow">OUR GARDENS</view>
+        <view class="section-title">我们的小花园</view>
+      </view>
+      <view class="home__count">{{gardens.length}} 座</view>
+    </view>
+
+    <view class="shell garden-list">
+      <view
+        wx:for="{{gardens}}"
+        wx:key="code"
+        class="garden-card card fade-up"
+        style="animation-delay: {{index * 60}}ms"
+        data-code="{{item.code}}"
+        bindtap="openGarden"
+      >
+        <view class="row between garden-card__top">
+          <view class="row garden-card__tags">
+            <view class="pill pill--{{item.plant.rarity}}">{{item.plant.rarityName}}</view>
+            <text class="garden-no">NO. {{item.gardenNo}}</text>
+          </view>
+          <view class="status status--{{item.statusClass}}">
+            <view class="status__dot"></view>
+            <text>{{item.statusText}}</text>
+          </view>
+        </view>
+
+        <view class="row garden-card__body">
+          <view class="garden-card__scene">
+              <plant-scene
+                custom-image="{{item.image}}"
+                stage="{{item.stage}}"
+                mode="card"
+                waiting="{{item.isWaiting}}"
+              ></plant-scene>
+          </view>
+          <view class="grow garden-card__info">
+            <view class="plant-name display">{{item.plantName}}</view>
+            <view class="plant-tagline">{{item.plant.tagline}}</view>
+            <view class="partner-line row">
+              <image wx:if="{{item.partner}}" class="avatar avatar--sm" src="{{item.partnerAvatar}}" mode="aspectFill"></image>
+              <view wx:else class="avatar avatar--sm avatar--empty">+</view>
+              <text wx:if="{{item.partner}}">与 {{item.partner.nickname}} 一起</text>
+              <text wx:else>等另一个人来</text>
+            </view>
+            <view class="growth-line row between">
+              <text class="growth-stage">{{item.stageName}}</text>
+              <text class="growth-percent">{{item.percentExact}}%</text>
+            </view>
+            <view class="growth-bar">
+              <view class="growth-bar__fill" style="{{item.progressStyle}}"></view>
+            </view>
+            <view class="row between garden-card__foot">
+              <text class="today-line">{{item.todayText}}</text>
+              <text wx:if="{{item.isComplete}}" class="streak-line">已揭晓</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="shell home__actions row">
+      <button class="btn btn--ghost home__scan-btn" bindtap="scan">
+        <text class="home__scan-icon">⌕</text>
+        <text>扫一张新的花园卡</text>
+      </button>
+      <button class="btn btn--cream btn--small home__join-btn" bindtap="joinByCode">口令</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{error}}">
+    <view class="shell">
+      <view class="card empty">
+        <view class="empty__title">花园的门暂时没打开</view>
+        <view class="empty__copy">{{error}}</view>
+        <button class="btn btn--small" style="margin: 30rpx auto 0; width: 240rpx;" bindtap="retry">再试一次</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="shell">
+      <view class="welcome card fade-up">
+        <view class="welcome__scene">
+          <plant-scene plant-id="moonbell" stage="2" mode="adopt" effects="{{true}}"></plant-scene>
+        </view>
+        <view class="welcome__body">
+          <view class="eyebrow">A GARDEN FOR TWO</view>
+          <view class="welcome__title display">一码，两个人，</view>
+          <view class="welcome__title display">一株慢慢长大的植物</view>
+          <view class="welcome__copy">
+            两个人扫同一张共植卡，就会住进同一座花园。第一人选择花或草，第二人绑定，每天浇水、施肥、晒太阳，第 3 天一起揭晓它。
+          </view>
+          <button class="btn welcome__btn" bindtap="scan">扫一扫花园卡</button>
+          <button class="welcome__link" bindtap="joinByCode">已经有口令？输入花园口令 →</button>
+        </view>
+      </view>
+
+      <view class="how card">
+        <view class="how__title display">花园是怎么长出来的</view>
+        <view class="how__steps">
+          <view class="how__step">
+            <view class="how__num">01</view>
+            <view class="how__step-name">扫同一张码</view>
+            <view class="how__step-copy">每张卡片住着不同的一株</view>
+          </view>
+          <view class="how__line"></view>
+          <view class="how__step">
+            <view class="how__num">02</view>
+            <view class="how__step-name">三个人工动作</view>
+            <view class="how__step-copy">浇水、施肥、晒太阳</view>
+          </view>
+          <view class="how__line"></view>
+          <view class="how__step">
+            <view class="how__num">03</view>
+            <view class="how__step-name">第 3 天揭晓</view>
+            <view class="how__step-copy">一起生成纪念证书</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="shell quote-wrap">
+    <view class="quote-line"></view>
+    <view class="quote-text serif">“{{quote.text}}”</view>
+    <view class="quote-from">— {{quote.from}}</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/garden/index",
+    "pages/adopt/index",
+    "pages/handbook/index",
+    "pages/me/index",
+    "pages/join/index",
+    "pages/profile/index",
+    "pages/admin/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F3E8",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "一码同心 · 云端共植",
+    "backgroundColor": "#F7F3E8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8B978B",
+    "selectedColor": "#3F6B4E",
+    "backgroundColor": "#FFFDF7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "花园"
+      },
+      {
+        "pagePath": "pages/handbook/index",
+        "text": "图鉴"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "plant-scene": "/components/plant-scene/index"
+  }
+}

@@ -1,0 +1,52 @@
+<view class="screen join">
+  <view class="shell join__head">
+    <view class="eyebrow">A LITTLE PASSWORD</view>
+    <view class="join__title display">输入花园口令</view>
+    <view class="join__copy">每张花园卡的背面，都印着一串 8 位口令。输入它，就能找到那株在等你的植物。</view>
+  </view>
+
+  <view class="shell">
+    <view class="join-card card">
+      <view class="join-card__top row between">
+        <text class="join-card__label">GARDEN CODE</text>
+        <text class="join-card__count">{{code.length}} / 8</text>
+      </view>
+      <input
+        class="join-input"
+        type="text"
+        maxlength="8"
+        value="{{code}}"
+        placeholder="例如 7K2M9QAX"
+        placeholder-class="join-input__placeholder"
+        bindinput="onCodeInput"
+        confirm-type="go"
+        bindconfirm="submit"
+      />
+      <view wx:if="{{error}}" class="join-error">{{error}}</view>
+      <button class="btn join-card__btn" bindtap="submit">打开这张花园卡</button>
+    </view>
+
+    <view class="join-or divider">或者</view>
+
+    <button class="join-scan card" bindtap="scan">
+      <view class="join-scan__icon">
+        <view class="scan-corner scan-corner--tl"></view>
+        <view class="scan-corner scan-corner--tr"></view>
+        <view class="scan-corner scan-corner--bl"></view>
+        <view class="scan-corner scan-corner--br"></view>
+        <view class="scan-line"></view>
+      </view>
+      <view class="grow">
+        <view class="join-scan__title">直接扫花园卡</view>
+        <view class="join-scan__copy">让相机去找那株属于你们的植物</view>
+      </view>
+      <text class="join-scan__arrow">→</text>
+    </button>
+
+    <view class="join-help">
+      <view class="join-help__title serif">找不到口令？</view>
+      <view class="join-help__copy">口令一般印在卡片右下角，或藏在二维码下方。也可以直接让同伴把花园卡分享给你。</view>
+      <button class="join-help__link" bindtap="goHome">先回我的花园 →</button>
+    </view>
+  </view>
+</view>

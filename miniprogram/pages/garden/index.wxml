@@ -1,0 +1,147 @@
+<view class="screen garden-activity">
+  <view wx:if="{{loading}}" class="garden-loading">
+    <view class="garden-loading__ring"></view>
+    <view>正在回到你们的花园…</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="shell garden-error-wrap">
+    <view class="card garden-error">
+      <view class="eyebrow">THE GARDEN IS QUIET</view>
+      <view class="garden-error__title display">花园暂时没打开</view>
+      <view class="garden-error__copy">{{error}}</view>
+      <button class="btn" bindtap="load">再试一次</button>
+      <button class="btn btn--ghost" style="margin-top:18rpx" bindtap="goHome">回我的花园</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="garden-hero">
+      <plant-scene custom-image="{{heroImage}}" stage="{{revealed ? 4 : 0}}" mode="hero" effects="{{!isWaiting}}"></plant-scene>
+      <view class="garden-hero__shade"></view>
+      <view class="garden-hero__top row between">
+        <button class="hero-round" bindtap="goHome">⌂</button>
+        <view class="hero-code">NO. {{garden.gardenNo}}</view>
+        <button class="hero-round" open-type="share">↗</button>
+      </view>
+      <view class="garden-hero__bottom">
+        <view class="hero-kicker row">
+          <view class="hero-dot"></view>
+          <text wx:if="{{isWaiting}}">等待另一个人 · {{categoryLabel}}</text>
+          <text wx:elif="{{revealed}}">第 3 天 · 已揭晓 · {{categoryLabel}}</text>
+          <text wx:else>第 {{day}} 天 · {{categoryLabel}} · 神秘生长</text>
+        </view>
+        <view class="hero-name display">{{displayName}}</view>
+        <view class="hero-sub">{{plant ? plant.tagline : '第 3 天，才知道它到底是谁'}}</view>
+      </view>
+    </view>
+
+    <view class="shell garden-body">
+      <view wx:if="{{isWaiting}}" class="card waiting-garden">
+        <view class="eyebrow">A PLACE RESERVED FOR TWO</view>
+        <view class="waiting-garden__title display">种子已经种下，<br/>等 TA 来打开</view>
+        <view class="waiting-garden__copy">这张共植卡正在等第二个人。你们不用同时在线，对方扫码后会进入同一座花园。</view>
+        <view class="waiting-garden__note">请让另一个人用<text>另一个微信号</text>扫同一张卡；同一个微信号再次扫码不会变成第二个人。</view>
+        <button class="btn waiting-garden__btn" open-type="share">邀请 TA 来同一个花园</button>
+        <button class="waiting-refresh" bindtap="refresh">刷新绑定状态</button>
+      </view>
+
+      <block wx:else>
+        <view class="card progress-activity">
+          <view class="row between progress-head">
+            <view><view class="eyebrow">SHARED ENERGY</view><view class="progress-energy display">{{energy}} <text>点能量</text></view></view>
+            <view class="chip chip--gold">{{garden.personality}}</view>
+          </view>
+          <view class="energy-bar"><view class="energy-bar__fill" style="width: {{energyPercent}}%"></view></view>
+          <view class="row between energy-meta"><text>{{revealed ? '3 天养育完成' : '距离揭晓还有 ' + daysLeft + ' 天'}}</text><text>{{revealed ? '✦' : '第 3 天'}}</text></view>
+          <view class="day-track">
+            <view wx:for="{{days}}" wx:key="*this" class="day-dot {{day >= item ? 'is-reached' : ''}} {{day === item && !revealed ? 'is-current' : ''}}">
+              <view class="day-dot__dot"></view><text>{{item}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="card members-activity row">
+          <view class="member-person row">
+            <image class="avatar" src="{{myAvatar}}" mode="aspectFill"></image>
+            <view class="member-person__copy"><view class="member-person__name">{{myMember.nickname}}</view><view class="member-person__role">你 · {{myMember.role === 'creator' ? '发起人' : '共植人'}}</view></view>
+          </view>
+          <view class="member-link"></view>
+          <view class="member-person member-person--right row">
+            <image class="avatar" src="{{partnerAvatar}}" mode="aspectFill"></image>
+            <view class="member-person__copy"><view class="member-person__name">{{partner.nickname}}</view><view class="member-person__role">另一位照料人</view></view>
+          </view>
+        </view>
+        <view wx:if="{{!canCare && !revealed}}" class="care-wait-note">等两个人完成绑定后，才可以开始每日照顾。</view>
+
+        <view wx:if="{{!revealed}}" class="card task-activity">
+          <view class="eyebrow">TODAY'S LITTLE TASKS</view>
+          <view class="task-activity__title display">今天也来看看它吧</view>
+          <view class="task-activity__hint">每个人每天可以浇水、施肥、晒太阳各一次。</view>
+          <view wx:if="{{garden.today.synced}}" class="sync-note">✦ 今天两个人都来过，默契能量 +15</view>
+          <view class="task-grid">
+            <button
+              wx:for="{{tasks}}"
+              wx:key="type"
+              class="task-action task-action--{{item.type}} {{item.done ? 'is-done' : ''}}"
+              disabled="{{item.disabled}}"
+              loading="{{actionLoading === item.type}}"
+              data-type="{{item.type}}"
+              bindtap="care"
+            >
+              <view class="task-action__icon">
+                <view wx:if="{{item.type === 'water'}}" class="water-drop"></view>
+                <text wx:else>{{item.icon}}</text>
+              </view>
+              <view class="task-action__title">{{item.done ? '已完成' : item.label}}</view>
+              <view class="task-action__sub">{{item.done ? '今天已完成' : '能量 +' + item.energy}}</view>
+              <view class="task-action__partner">{{item.partnerDone ? 'TA 也来过' : '等 TA 来'}}</view>
+            </button>
+          </view>
+        </view>
+
+        <view wx:if="{{revealed}}" class="card seven-days">
+          <view class="eyebrow">SEVEN SMALL DAYS</view>
+          <view class="seven-days__title display">3 天养育完成</view>
+          <view class="seven-days__copy">你们一起积攒了 {{energy}} 点能量。现在，这株植物和这张证书都属于你们。</view>
+        </view>
+
+        <view wx:if="{{revealed}}" class="card certificate-activity">
+          <view class="certificate-seal">✦</view>
+          <view class="eyebrow">A LITTLE CERTIFICATE</view>
+          <view class="certificate-activity__title display">共同养育证书</view>
+          <view class="certificate-activity__copy">保存这张纪念卡，把它留在今天。</view>
+          <button class="btn" loading="{{certificateSaving}}" bindtap="saveCertificate">保存纪念证书</button>
+        </view>
+
+        <view wx:if="{{!revealed}}" class="card reveal-activity">
+          <view class="eyebrow">THE SEVENTH DAY</view>
+          <view class="reveal-activity__title display">第 3 天揭晓</view>
+          <view class="reveal-activity__copy">还有 {{daysLeft}} 天，植物的品种、花色和名字会在纪念日一起揭晓。</view>
+        </view>
+
+        <view class="card share-activity">
+          <view class="row between"><view><view class="eyebrow">SHARE THE GARDEN</view><view class="share-activity__title">把花园链接发给 TA</view></view><button class="btn btn--ghost btn--small" open-type="share">分享</button></view>
+          <view class="share-code">{{code}}</view>
+          <view class="share-activity__copy">对方打开同一张共植卡，就能进入这座花园。</view>
+        </view>
+
+        <view class="card log-activity" wx:if="{{logs.length}}">
+          <view class="row between"><view class="section-title">花园小事</view><view class="section-meta">最近 {{logs.length}} 条</view></view>
+          <view wx:for="{{logs}}" wx:key="id" class="log-line row">
+            <view class="log-icon">{{item.type === 'water' ? '◌' : item.type === 'fertilizer' ? '✿' : '☀'}}</view>
+            <view class="grow"><view><text class="log-actor">{{item.actor}}</text> {{item.action}}</view><view class="log-time">{{item.time}} · +{{item.gain}} 能量</view></view>
+          </view>
+        </view>
+      </block>
+
+      <view class="garden-activity-foot">一码同心 · 云端共植<br/>每一座花园，只属于两个人</view>
+    </view>
+
+    <canvas canvas-id="certificateCanvas" class="certificate-canvas"></canvas>
+  </block>
+
+  <view wx:if="{{fxVisible}}" class="fx-layer fx-layer--{{fxType}}">
+    <view class="fx-drop fx-drop--1"></view><view class="fx-drop fx-drop--2"></view><view class="fx-drop fx-drop--3"></view>
+    <view class="fx-spark fx-spark--1">✦</view><view class="fx-spark fx-spark--2">✧</view>
+  </view>
+</view>

@@ -1,0 +1,190 @@
+{
+  "plants": [
+    {
+      "id": "moonbell",
+      "name": "月光铃兰",
+      "english": "Lily of the Valley",
+      "category": "花",
+      "rarity": "rare",
+      "rarityName": "稀有",
+      "tagline": "把没说出口的话，挂成一串小铃铛",
+      "flowerLanguage": "幸福正在回来的路上",
+      "description": "它喜欢安静的窗边和一点点散射光。风经过的时候，白色的小铃铛会替你们把心事轻轻摇响。",
+      "tip": "别让土壤一直湿漉漉的，摸起来微干时再浇透。"
+    },
+    {
+      "id": "hydrangea",
+      "name": "云朵绣球",
+      "english": "Cloud Hydrangea",
+      "category": "花",
+      "rarity": "rare",
+      "rarityName": "稀有",
+      "tagline": "一小团蓝紫色的云，停在你们的花园里",
+      "flowerLanguage": "团圆，以及被理解的温柔",
+      "description": "绣球会把土壤的颜色藏进花瓣。有人陪它慢慢长大时，它就把整团云朵都开出来。",
+      "tip": "喜欢明亮但柔和的光，夏天记得避开正午暴晒。"
+    },
+    {
+      "id": "sunflower",
+      "name": "小太阳",
+      "english": "Little Sunflower",
+      "category": "花",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "总把脸转向有光的地方",
+      "flowerLanguage": "沉默又坚定的偏爱",
+      "description": "一棵不太会掩饰开心的向日葵。你浇的水，它会认真记在每一片叶子的朝向里。",
+      "tip": "需要充足日照，盆土表面干了就浇透。"
+    },
+    {
+      "id": "rose",
+      "name": "星夜蔷薇",
+      "english": "Starry Rose",
+      "category": "花",
+      "rarity": "epic",
+      "rarityName": "珍藏",
+      "tagline": "只在被耐心照顾的夜晚，悄悄多开一层",
+      "flowerLanguage": "你是很长很长的欢喜",
+      "description": "花瓣边缘有一圈像星光一样的浅色。它不急着盛开，因为知道等待本身也是相处的一部分。",
+      "tip": "保持通风，浇水时尽量只浇根部。"
+    },
+    {
+      "id": "mint",
+      "name": "清凉薄荷",
+      "english": "Garden Mint",
+      "category": "草",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "掐一片叶子，夏天就凉了一点",
+      "flowerLanguage": "请慢一点，也请自在一点",
+      "description": "最好养的绿色小室友。它喜欢把日子过得蓬松，一不留神就长满整个花盆。",
+      "tip": "喜欢湿润，但别积水。偶尔修剪会更有精神。"
+    },
+    {
+      "id": "bunnycactus",
+      "name": "兔耳仙人掌",
+      "english": "Bunny Ear Cactus",
+      "category": "草",
+      "rarity": "rare",
+      "rarityName": "稀有",
+      "tagline": "看起来很好抱，其实有点小脾气",
+      "flowerLanguage": "慢慢靠近，也是一种尊重",
+      "description": "两片软乎乎的兔耳，认真储存每一次被照顾的水分。它长得慢，但从不辜负时间。",
+      "tip": "宁干勿湿，通风和阳光比频繁浇水更重要。"
+    },
+    {
+      "id": "clover",
+      "name": "四叶幸运草",
+      "english": "Four-leaf Clover",
+      "category": "草",
+      "rarity": "epic",
+      "rarityName": "珍藏",
+      "tagline": "把普通的三片叶子，长成一个小小的奇迹",
+      "flowerLanguage": "遇见你，就是运气本身",
+      "description": "据说十万株里才会有一株四叶草。它把幸运藏得很低调，只愿意被两个刚好遇见的人发现。",
+      "tip": "喜欢凉爽和散射光，保持土壤微微湿润。"
+    },
+    {
+      "id": "bluestar",
+      "name": "蓝星花",
+      "english": "Blue Star Flower",
+      "category": "花",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "五颗小星星，落在同一根枝条上",
+      "flowerLanguage": "今天也想见到你",
+      "description": "花朵小得像不小心洒出来的星光。清晨开得最认真，傍晚会安静地合上一点。",
+      "tip": "喜欢阳光和排水良好的土壤，保持通风。"
+    },
+    {
+      "id": "pinkgrass",
+      "name": "粉黛乱子草",
+      "english": "Pink Muhly Grass",
+      "category": "草",
+      "rarity": "rare",
+      "rarityName": "稀有",
+      "tagline": "把一整片晚霞，种进你们的阳台",
+      "flowerLanguage": "平凡日子里，也有柔软的浪漫",
+      "description": "风一吹，粉色的花穗就像一团会呼吸的雾。它不需要太多照顾，却总能把角落变得很温柔。",
+      "tip": "喜欢阳光，耐旱。等土干一点再浇透。"
+    },
+    {
+      "id": "tomato",
+      "name": "樱桃番茄",
+      "english": "Cherry Tomato",
+      "category": "果",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "认真生活的人，会等到一颗甜甜的红色",
+      "flowerLanguage": "把收获分你一半",
+      "description": "从一朵黄色小花开始，慢慢结出圆滚滚的小番茄。它提醒你们，好事情都需要一点时间。",
+      "tip": "需要充足阳光，结果期保持水分稳定。"
+    },
+    {
+      "id": "lavender",
+      "name": "暮色薰衣草",
+      "english": "Dusk Lavender",
+      "category": "草",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "傍晚的风经过时，会带一点紫色香气",
+      "flowerLanguage": "安静地等你回来",
+      "description": "不张扬，也不着急。每一根细长的花穗都在慢慢积攒颜色，像一段越相处越安心的关系。",
+      "tip": "喜光、怕涝。土壤干透后再浇水。"
+    },
+    {
+      "id": "daisy",
+      "name": "奶油雏菊",
+      "english": "Butter Daisy",
+      "category": "花",
+      "rarity": "common",
+      "rarityName": "普通",
+      "tagline": "小小一朵，也认真把今天过得很亮",
+      "flowerLanguage": "天真，以及重新开始的勇气",
+      "description": "像一小勺奶油落在草地上。它开得轻快，最适合提醒两个忙碌的人：今天也可以从一件小事开始开心。",
+      "tip": "喜欢阳光，见干见湿，花谢后及时修剪。"
+    }
+  ],
+  "stages": [
+    {
+      "index": 0,
+      "name": "种子",
+      "short": "入土",
+      "min": 0,
+      "max": 9,
+      "hint": "它正在土里悄悄醒来"
+    },
+    {
+      "index": 1,
+      "name": "萌芽",
+      "short": "萌芽",
+      "min": 10,
+      "max": 29,
+      "hint": "两片小叶子探出了头"
+    },
+    {
+      "index": 2,
+      "name": "展叶",
+      "short": "展叶",
+      "min": 30,
+      "max": 54,
+      "hint": "绿色的日子正在舒展开"
+    },
+    {
+      "index": 3,
+      "name": "含苞",
+      "short": "含苞",
+      "min": 55,
+      "max": 79,
+      "hint": "有一个小小的心事快要藏不住了"
+    },
+    {
+      "index": 4,
+      "name": "盛放",
+      "short": "盛放",
+      "min": 80,
+      "max": 100,
+      "hint": "它把最好的样子开给你们看"
+    }
+  ]
+}

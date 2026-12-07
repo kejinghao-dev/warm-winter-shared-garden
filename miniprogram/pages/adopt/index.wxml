@@ -1,0 +1,107 @@
+<view class="screen adopt-page">
+  <view wx:if="{{loading}}" class="adopt-loading">
+    <view class="loading-seed"></view>
+    <text>正在翻开这张共植卡…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="shell adopt-error-wrap">
+    <view class="card adopt-error">
+      <view class="eyebrow">A CARD WITHOUT A GARDEN</view>
+      <view class="adopt-error__title display">这张卡片暂时打不开</view>
+      <view class="adopt-error__copy">{{error}}</view>
+      <button class="btn" bindtap="load">再试一次</button>
+      <button class="btn btn--ghost" style="margin-top: 18rpx;" bindtap="goHome">回我的花园</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{isFull && !isMember}}" class="shell">
+    <view class="card sealed-card">
+      <view class="sealed-icon">⌁</view>
+      <view class="eyebrow">THIS SEED HAS TWO KEEPERS</view>
+      <view class="sealed-title display">这株植物已经被两个人领养</view>
+      <view class="sealed-copy">一张共植卡只留给两个人。第三个人不能再进入这座花园了。</view>
+      <button class="btn btn--small" bindtap="goHome">回我的花园</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="adopt-hero">
+      <plant-scene custom-image="/assets/plants/full/mystery-seed.png" stage="0" mode="adopt" effects="{{true}}"></plant-scene>
+      <view class="adopt-hero__shade"></view>
+      <view class="adopt-hero__top row between">
+        <view class="adopt-label">一码同心 · 云端共植</view>
+        <button class="adopt-close" bindtap="goHome">×</button>
+      </view>
+      <view class="adopt-hero__bottom">
+        <view class="adopt-kicker">{{isMember ? 'YOUR LITTLE GARDEN' : 'A SEED WITH A SECRET'}}</view>
+        <view class="adopt-name display">{{status === 'waiting' && !isMember ? '有人给你留了一株' : (isMember ? '你的神秘' : '先选一株')}}{{categoryLabel || '花或草'}}</view>
+        <view class="adopt-sub">第 3 天才知道它到底是谁</view>
+      </view>
+    </view>
+
+    <view class="shell adopt-body">
+      <view wx:if="{{status === 'unclaimed'}}" class="card adopt-form">
+        <view class="eyebrow">CHOOSE A LITTLE LIFE</view>
+        <view class="adopt-form__title display">想和 TA 一起养花，还是养草？</view>
+        <view class="adopt-form__copy">选择类别后，系统会从这一类里随机种下一株。具体品种会保密到第 3 天。</view>
+        <view class="category-picker">
+          <view
+            wx:for="{{categoryChoices}}"
+            wx:key="value"
+            class="category-option {{selectedCategory === item.value ? 'category-option--active' : ''}} category-option--{{item.value}}"
+            data-category="{{item.value}}"
+            bindtap="chooseCategory"
+          >
+            <view class="category-option__icon">{{item.value === 'flower' ? '✿' : '❧'}}</view>
+            <view class="category-option__name display">{{item.label}}</view>
+            <view class="category-option__copy">{{item.copy}}</view>
+            <view wx:if="{{selectedCategory === item.value}}" class="category-option__check">✓</view>
+          </view>
+        </view>
+        <view class="field">
+          <view class="field__label">你的称呼</view>
+          <input class="field__input" type="nickname" maxlength="8" value="{{nickname}}" placeholder="例如：阿岚" bindinput="onNicknameInput" />
+        </view>
+        <button class="btn adopt-main-btn" disabled="{{!selectedCategory}}" loading="{{claiming}}" bindtap="primaryAction">
+          {{selectedCategory ? '种下这株神秘' + (selectedCategory === 'grass' ? '草' : '花') : '先选择花或草'}}
+        </button>
+        <view class="adopt-hint">你是发起人，卡片会先为你留好位置，再等另一个人来绑定。</view>
+      </view>
+
+      <view wx:elif="{{status === 'waiting' && isMember}}" class="card waiting-card">
+        <view class="chip chip--{{category === 'flower' ? 'rose' : 'green'}}">{{categoryLabel}} · 神秘植物</view>
+        <view class="waiting-title display">位置留好了，<br/>等 TA 来打开</view>
+        <view class="waiting-copy">你已经为这株{{categoryLabel}}留好了位置。把同一张共植卡交给 TA，对方扫码后你们就会绑定。</view>
+        <view class="waiting-copy" style="color:#946c37">请让另一个人用另一个微信号扫同一张卡；同一个微信号再次扫码不会变成第二个人。</view>
+        <view class="waiting-link">{{code}}</view>
+        <button class="btn waiting-btn" open-type="share">邀请 TA 来同一个花园</button>
+        <button class="waiting-back" bindtap="goGarden">先回花园等 TA →</button>
+      </view>
+
+      <view wx:elif="{{status === 'waiting' && !isMember}}" class="card adopt-form">
+        <view class="eyebrow">SOMEONE LEFT A SEED FOR YOU</view>
+        <view class="adopt-form__title display">和 {{creator.nickname}} 一起养一株{{categoryLabel}}</view>
+        <view class="adopt-form__copy">TA 已经先为这株植物留好了位置。你们不用同时在线，扫同一张卡就能绑定。</view>
+        <view class="field">
+          <view class="field__label">TA 会怎么称呼你</view>
+          <input class="field__input" type="nickname" maxlength="8" value="{{nickname}}" placeholder="例如：小树" bindinput="onNicknameInput" />
+        </view>
+        <button class="btn adopt-main-btn" loading="{{claiming}}" bindtap="primaryAction">和 {{creator.nickname}} 一起照顾它</button>
+        <view class="adopt-hint">绑定后，你们会拥有同一颗种子、同一份能量和同一张纪念证书。</view>
+      </view>
+
+      <view wx:else class="card sealed-card">
+        <view class="sealed-icon">⌁</view>
+        <view class="sealed-title display">这张卡正在等一个刚好的人</view>
+        <view class="sealed-copy">第一人已经种下了一株{{categoryLabel}}，等第二个人扫码绑定。</view>
+        <button class="btn btn--small" bindtap="goHome">回我的花园</button>
+      </view>
+
+      <view class="adopt-note">
+        <view class="adopt-note__line"></view>
+        <view>每张共植卡只对应一座双人花园。第 3 天揭晓植物，完成任务后可以保存共同养育证书。</view>
+      </view>
+    </view>
+    <view class="adopt-bottom-space"></view>
+  </block>
+</view>

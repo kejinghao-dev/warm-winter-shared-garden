@@ -1,0 +1,313 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f6f0df 0%, #e8efdd 60%, #dce7d2 100%);
+}
+
+.sky-wash {
+  position: absolute;
+  top: -18%;
+  left: -10%;
+  width: 70%;
+  height: 72%;
+  border-radius: 50%;
+  background: rgba(255, 252, 238, 0.88);
+  filter: blur(10rpx);
+}
+
+.sun {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background: rgba(242, 207, 114, 0.8);
+  box-shadow: 0 0 50rpx rgba(242, 207, 114, 0.45);
+}
+
+.sun-ring {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: 112rpx;
+  height: 112rpx;
+  border: 1rpx solid rgba(218, 177, 76, 0.28);
+  border-radius: 50%;
+}
+
+.cloud {
+  position: absolute;
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 253, 244, 0.72);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 2rpx;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 14rpx;
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.cloud::after {
+  right: 12rpx;
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.cloud--one {
+  top: 24%;
+  left: 10%;
+  width: 92rpx;
+  transform: scale(0.8);
+  opacity: 0.8;
+}
+
+.cloud--two {
+  top: 38%;
+  right: 19%;
+  width: 70rpx;
+  transform: scale(0.56);
+  opacity: 0.58;
+}
+
+.hill {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hill--far {
+  left: -24%;
+  right: -10%;
+  bottom: 8%;
+  height: 42%;
+  background: #c6d6b7;
+  transform: rotate(-2deg);
+  opacity: 0.75;
+}
+
+.hill--near {
+  left: -30%;
+  right: -30%;
+  bottom: 2%;
+  height: 32%;
+  background: #adc59c;
+  transform: rotate(2deg);
+  opacity: 0.82;
+}
+
+.ground {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 15%;
+  background: linear-gradient(180deg, #8fa67e 0%, #789267 100%);
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+}
+
+.soil-dot {
+  position: absolute;
+  bottom: 5%;
+  width: 5rpx;
+  height: 3rpx;
+  border-radius: 50%;
+  background: rgba(60, 82, 54, 0.28);
+}
+
+.soil-dot--one {
+  left: 20%;
+}
+
+.soil-dot--two {
+  right: 18%;
+  bottom: 8%;
+}
+
+.grass-tuft {
+  position: absolute;
+  bottom: 8%;
+  width: 42rpx;
+  height: 26rpx;
+  z-index: 3;
+}
+
+.grass-tuft::before,
+.grass-tuft::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 2rpx;
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: #5f8057;
+  transform-origin: bottom;
+}
+
+.grass-tuft::before {
+  left: 12rpx;
+  transform: rotate(-18deg);
+}
+
+.grass-tuft::after {
+  left: 24rpx;
+  transform: rotate(15deg);
+}
+
+.grass-tuft--one {
+  left: 10%;
+}
+
+.grass-tuft--two {
+  right: 8%;
+  transform: scale(0.72);
+}
+
+.plant-shadow {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 4%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgba(52, 74, 48, 0.16);
+  filter: blur(9rpx);
+}
+
+.plant {
+  position: absolute;
+  left: 6%;
+  bottom: 1%;
+  width: 88%;
+  height: auto;
+  z-index: 4;
+  transform-origin: 50% 96%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.plant--stage-0 {
+  animation: none;
+}
+
+.spark {
+  position: absolute;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #f7e3a7;
+  box-shadow: 0 0 16rpx rgba(245, 214, 125, 0.8);
+  z-index: 5;
+  animation: float-spark 6s ease-in-out infinite;
+}
+
+.spark--one {
+  top: 34%;
+  left: 18%;
+}
+
+.spark--two {
+  top: 25%;
+  right: 20%;
+  animation-delay: -2s;
+  transform: scale(0.65);
+}
+
+.spark--three {
+  top: 50%;
+  right: 13%;
+  animation-delay: -4s;
+  transform: scale(0.45);
+}
+
+.waiting-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  color: #48624d;
+  background: rgba(255, 253, 247, 0.82);
+  border: 1rpx solid rgba(70, 101, 77, 0.12);
+  box-shadow: 0 10rpx 24rpx rgba(53, 74, 52, 0.1);
+  font-size: 20rpx;
+  white-space: nowrap;
+  z-index: 6;
+  backdrop-filter: blur(8rpx);
+}
+
+.waiting-dot {
+  width: 9rpx;
+  height: 9rpx;
+  border-radius: 50%;
+  background: #d3a448;
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+.scene--card .sun {
+  width: 40rpx;
+  height: 40rpx;
+  top: 14%;
+  right: 10%;
+  box-shadow: 0 0 24rpx rgba(242, 207, 114, 0.34);
+}
+
+.scene--card .sun-ring {
+  display: none;
+}
+
+.scene--card .cloud--two {
+  display: none;
+}
+
+.scene--card .waiting-chip {
+  bottom: 7%;
+  padding: 8rpx 14rpx;
+  font-size: 17rpx;
+}
+
+.scene--adopt .plant {
+  width: 92%;
+  left: 4%;
+}
+
+.scene--hero .plant {
+  width: 100%;
+  left: 0;
+}
+
+@keyframes sway {
+  0% { transform: rotate(-0.7deg); }
+  100% { transform: rotate(0.9deg); }
+}
+
+@keyframes float-spark {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-12rpx); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}

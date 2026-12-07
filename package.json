@@ -1,0 +1,13 @@
+{
+  "name": "bloom-together",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一起开花 · 双人共同养花的微信小程序",
+  "scripts": {
+    "preflight": "node tools/preflight.js",
+    "web": "node web/server.js",
+    "test": "node tools/test-core.js",
+    "validate": "node tools/validate.js",
+    "assets": "node tools/generate-assets.js"
+  }
+}

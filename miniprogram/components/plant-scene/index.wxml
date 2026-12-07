@@ -1,0 +1,23 @@
+<view class="scene scene--{{mode}} {{effects ? 'scene--effects' : ''}}">
+  <view class="sky-wash"></view>
+  <view class="sun"></view>
+  <view class="sun-ring"></view>
+  <view class="cloud cloud--one"></view>
+  <view class="cloud cloud--two"></view>
+  <view class="hill hill--far"></view>
+  <view class="hill hill--near"></view>
+  <view class="ground"></view>
+  <view class="soil-dot soil-dot--one"></view>
+  <view class="soil-dot soil-dot--two"></view>
+  <view class="grass-tuft grass-tuft--one"></view>
+  <view class="grass-tuft grass-tuft--two"></view>
+  <view class="plant-shadow"></view>
+  <image class="plant plant--stage-{{stage}}" src="{{imageSrc}}" mode="widthFix"></image>
+  <view wx:if="{{effects}}" class="spark spark--one"></view>
+  <view wx:if="{{effects}}" class="spark spark--two"></view>
+  <view wx:if="{{effects}}" class="spark spark--three"></view>
+  <view wx:if="{{waiting}}" class="waiting-chip">
+    <view class="waiting-dot"></view>
+    <text>留了一个位置给 TA</text>
+  </view>
+</view>

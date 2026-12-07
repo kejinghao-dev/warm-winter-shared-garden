@@ -1,0 +1,196 @@
+<view class="screen admin-page">
+  <view wx:if="{{loading}}" class="admin-loading">
+    <view class="loading-dot"></view>
+    <text>正在打开管理工作台…</text>
+  </view>
+
+  <view wx:elif="{{!isAdmin}}" class="shell admin-setup-wrap">
+    <view class="card admin-setup">
+      <view class="eyebrow">GARDEN KEEPER ONLY</view>
+      <view class="admin-setup__title display">这里需要一点权限</view>
+      <view class="admin-setup__copy">你还不是花园管理员。把下面这串 OpenID 加到云函数 `admin` 的环境变量 `ADMIN_OPENIDS` 中，再重新部署即可。</view>
+      <view class="openid-box" bindtap="copyOpenid">
+        <view class="openid-box__label">你的 OpenID · 点击复制</view>
+        <view class="openid-box__value">{{openid || '还没有获取到 OpenID'}}</view>
+      </view>
+      <view wx:if="{{!adminConfigured}}" class="admin-setup__hint">
+        当前还没有配置任何管理员。首次部署可以在云函数环境变量里临时设置 ALLOW_ANY_ADMIN=true 完成初始化，配好后请改回 false。
+      </view>
+      <view class="setup-steps">
+        <view class="setup-step"><text class="setup-step__num">1</text><text>复制 OpenID</text></view>
+        <view class="setup-step"><text class="setup-step__num">2</text><text>云开发控制台 → 云函数 → admin → 环境变量</text></view>
+        <view class="setup-step"><text class="setup-step__num">3</text><text>保存并重新部署，回到这里刷新</text></view>
+      </view>
+      <view wx:if="{{error}}" class="admin-error">{{error}}</view>
+      <button class="btn" bindtap="refresh">刷新权限</button>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="shell admin-head">
+      <view class="row between">
+        <view>
+          <view class="eyebrow">GARDEN KEEPER CONSOLE</view>
+          <view class="admin-title display">花园管理工作台</view>
+        </view>
+        <view class="admin-badge">ADMIN</view>
+      </view>
+      <view class="admin-sub">一码两人。批量种下不同的植物，把卡片交给来参加的人。</view>
+      <view wx:if="{{error}}" class="admin-banner">{{error}}</view>
+    </view>
+
+    <view class="shell">
+      <view wx:if="{{stats}}" class="admin-stats card">
+        <view class="admin-stat">
+          <view class="admin-stat__num">{{stats.codes}}</view>
+          <view class="admin-stat__label">花园卡</view>
+        </view>
+        <view class="admin-stat">
+          <view class="admin-stat__num">{{stats.paired}}</view>
+          <view class="admin-stat__label">双人花园</view>
+        </view>
+        <view class="admin-stat">
+          <view class="admin-stat__num">{{stats.waiting}}</view>
+          <view class="admin-stat__label">等第二人</view>
+        </view>
+        <view class="admin-stat">
+          <view class="admin-stat__num">{{stats.unclaimed}}</view>
+          <view class="admin-stat__label">待领养</view>
+        </view>
+      </view>
+
+      <view class="create-card card">
+        <view class="row between">
+          <view>
+            <view class="eyebrow">PLANT A NEW BATCH</view>
+            <view class="section-title">生成一批花园卡</view>
+          </view>
+          <view class="pill pill--soft">最多 1000 张</view>
+        </view>
+        <view class="admin-field">
+          <view class="admin-field__label">批次名称</view>
+          <input class="admin-input" value="{{batchName}}" placeholder="例如：十月市集 · 双人花园卡" bindinput="onNameInput" maxlength="28" />
+        </view>
+        <view class="count-row row between">
+          <view>
+            <view class="admin-field__label">这一批生成数量</view>
+            <view class="count-hint">每轮 12 张，自动连续生成</view>
+          </view>
+          <view class="stepper row">
+            <button class="stepper__btn" bindtap="minus">−</button>
+            <view class="stepper__value">{{count}}</view>
+            <button class="stepper__btn" bindtap="plus">+</button>
+          </view>
+        </view>
+        <view class="quick-counts row">
+          <view
+            wx:for="{{quickCounts}}"
+            wx:key="*this"
+            class="quick-count {{count === item ? 'quick-count--active' : ''}}"
+            data-count="{{item}}"
+            bindtap="setQuickCount"
+          >{{item}} 张</view>
+        </view>
+        <button class="btn create-btn" loading="{{creating}}" bindtap="createBatch">种下这一批花园卡</button>
+        <view wx:if="{{generationNote}}" class="generation-note">{{generationNote}}</view>
+        <view class="create-tip">生成二维码需要一点时间。若提示超时，刷新页面查看批次是否已经完成。</view>
+      </view>
+
+      <view class="admin-section-head row between">
+        <view>
+          <view class="eyebrow">BATCHES</view>
+          <view class="section-title">已生成的批次</view>
+        </view>
+        <button class="admin-refresh" bindtap="refresh">刷新</button>
+      </view>
+
+      <view wx:if="{{batches.length}}" class="batch-list">
+        <view
+          wx:for="{{batches}}"
+          wx:key="_id"
+          class="batch-row card {{selectedBatchId === item._id ? 'batch-row--active' : ''}}"
+          data-id="{{item._id}}"
+          bindtap="selectBatch"
+        >
+          <view class="batch-row__main row">
+            <view class="batch-row__icon">▦</view>
+            <view class="grow">
+              <view class="batch-row__name">{{item.name}}</view>
+              <view class="batch-row__meta">{{item.createdText}} · {{item.statusText}}</view>
+            </view>
+            <view class="batch-row__count">{{item.count}} 张</view>
+            <text class="batch-row__arrow">›</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="card admin-empty">
+        还没有生成过花园卡。填好上面的批次名称，种下第一批吧。
+      </view>
+
+      <block wx:if="{{selectedBatch}}">
+        <view class="admin-section-head row between selected-head">
+          <view>
+            <view class="eyebrow">CARDS IN THIS BATCH</view>
+            <view class="section-title">{{selectedBatch.name}}</view>
+          </view>
+          <button class="admin-refresh" bindtap="copyCsv">复制当前页 CSV</button>
+        </view>
+
+        <view class="selected-tools row">
+          <view class="selected-meta">{{codeTotal}} 张花园卡 · 第 {{codePage + 1}} 页</view>
+          <button class="btn btn--ghost btn--small selected-append" bindtap="appendBatch">再追加 12 张</button>
+        </view>
+
+        <view wx:if="{{codesLoading}}" class="loading-card">
+          <view class="loading-dot"></view>
+          <text>正在取出这一批卡片…</text>
+        </view>
+
+        <view wx:else class="code-list">
+          <view wx:for="{{codes}}" wx:key="code" class="code-card card">
+            <view class="code-qr">
+              <image wx:if="{{item.qrFileId}}" src="{{item.qrUrl || item.qrFileId}}" mode="aspectFit" data-index="{{index}}" bindtap="saveQr"></image>
+              <view wx:else class="code-qr__empty" data-index="{{index}}" bindtap="retryQr">
+                <view class="code-qr__empty-icon">▦</view>
+                <text>{{item.qrError ? '重试生成' : '等待生成'}}</text>
+              </view>
+            </view>
+            <view class="grow code-info">
+              <view class="row between">
+                <view class="code-plant">{{item.plant.name}}</view>
+                <view class="pill pill--{{item.plant.rarity}}">{{item.plant.rarityName}}</view>
+              </view>
+              <view class="code-string" data-code="{{item.code}}" bindtap="copyCode">{{item.code}} <text class="code-copy">复制</text></view>
+              <view class="code-meta row">
+                <view class="code-status code-status--{{item.memberCount}}">{{item.statusText}}</view>
+                <text class="code-time">{{item.createdText}}</text>
+              </view>
+              <view class="code-actions row">
+                <button class="code-action" data-index="{{index}}" bindtap="saveQr">保存二维码</button>
+                <button wx:if="{{item.qrError}}" class="code-action code-action--warn" data-index="{{index}}" bindtap="retryQr">重试</button>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="pager row between">
+          <button class="pager__btn" disabled="{{!canPrev}}" bindtap="prevPage">上一页</button>
+          <view class="pager__info">{{codePage + 1}} / {{pageCount}}</view>
+          <button class="pager__btn" disabled="{{!canNext}}" bindtap="nextPage">下一页</button>
+        </view>
+      </block>
+    </view>
+
+    <view class="admin-foot">当前小程序码环境：{{envVersion}} · 管理员 OpenID 已配置<br/>trial 小程序码只有体验成员能直接扫开；正式印卡前需发布并将环境改为 release。</view>
+  </block>
+
+  <view wx:if="{{creating}}" class="generating-mask">
+    <view class="generating-card card">
+      <view class="generating-seed"></view>
+      <view class="generating-title display">正在种下新的花园卡</view>
+      <view class="generating-copy">{{generationNote}}</view>
+      <view class="generating-bar"><view class="generating-bar__fill"></view></view>
+      <view class="generating-note">请不要关闭页面</view>
+    </view>
+  </view>
+</view>
